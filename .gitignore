@@ -1,0 +1,15 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Generated reports and test output
+reports/
+test-results/
+coverage/
+
+# Tooling and operating-system files
+node_modules/
+.vscode/settings.json
+.DS_Store
+Thumbs.db

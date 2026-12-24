@@ -1,0 +1,5 @@
+Test Case,System,Step No,Action,Target,Input,Expected Result
+Login happy path,Customer Portal,1,Open the login page,Login URL,,Login page is visible
+Login happy path,Customer Portal,2,Enter the username,Username field,test.user@example.com,Username is accepted
+Login happy path,Customer Portal,3,Enter the password,Password field,[masked],Password is accepted
+Login happy path,Customer Portal,4,Click Sign in,Sign in button,,Dashboard is displayed

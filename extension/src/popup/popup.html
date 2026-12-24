@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QA Companion</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="eyebrow">MANUAL QA</div>
+    <h1>QA Companion</h1>
+    <p>Load a test plan, follow each step, and capture browser evidence.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="section-heading"><h2>1. Test plan</h2><span id="planStatus">No plan loaded</span></div>
+      <label class="file-button">Import Excel-compatible CSV/TSV<input id="fileInput" type="file" accept=".csv,.tsv,.txt"></label>
+      <p class="hint">Required columns: Test Case, System, Step No, Action, Target, Input, Expected Result.</p>
+      <select id="caseSelect" disabled><option>Select a test case</option></select>
+    </section>
+
+    <section class="card">
+      <div class="section-heading"><h2>2. Current step</h2><span id="stepCounter">0 / 0</span></div>
+      <div id="stepView" class="step-view empty">Import a plan to begin.</div>
+      <div class="actions">
+        <button id="previousButton" class="secondary" disabled>Previous</button>
+        <button id="completeButton" disabled>Complete step</button>
+      </div>
+    </section>
+
+    <section class="card monitor-card">
+      <div class="section-heading"><h2>3. Evidence monitor</h2><span id="eventCount">0 events</span></div>
+      <button id="monitorButton" class="monitor-button">Start monitoring</button>
+      <button id="clearButton" class="text-button">Clear evidence</button>
+      <div id="eventList" class="event-list"></div>
+    </section>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
