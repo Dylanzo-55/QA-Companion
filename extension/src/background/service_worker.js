@@ -2,7 +2,10 @@ const DEFAULT_STATE = {
   plan: [],
   selectedCase: "",
   currentStep: 0,
+  stepStartedAt: null,
   monitoring: false,
+  testComplete: false,
+  completionAt: null,
   events: [],
   startedAt: null
 };
@@ -40,6 +43,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (message.type === "set-monitoring") {
       state.monitoring = message.enabled;
       if (message.enabled && !state.startedAt) state.startedAt = new Date().toISOString();
+      if (message.enabled && !state.stepStartedAt) state.stepStartedAt = new Date().toISOString();
       await saveState(state);
       sendResponse(state);
       return;
@@ -48,6 +52,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (message.type === "clear-events") {
       state.events = [];
       state.startedAt = null;
+      state.stepStartedAt = null;
+      state.currentStep = 0;
+      state.monitoring = false;
+      state.testComplete = false;
+      state.completionAt = null;
       await saveState(state);
       sendResponse(state);
       return;
@@ -55,6 +64,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
     if (message.type === "set-step") {
       state.currentStep = message.step;
+      state.stepStartedAt = new Date().toISOString();
+      await saveState(state);
+      sendResponse(state);
+      return;
+    }
+
+    if (message.type === "complete-test") {
+      state.monitoring = false;
+      state.testComplete = true;
+      state.completionAt = new Date().toISOString();
       await saveState(state);
       sendResponse(state);
     }

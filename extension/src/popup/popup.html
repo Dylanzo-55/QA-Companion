@@ -14,10 +14,11 @@
   </header>
 
   <main>
+    <div id="completionBanner" class="completion-banner" hidden>Test complete — monitoring has stopped.</div>
     <section class="card">
       <div class="section-heading"><h2>1. Test plan</h2><span id="planStatus">No plan loaded</span></div>
-      <label class="file-button">Import Excel-compatible CSV/TSV<input id="fileInput" type="file" accept=".csv,.tsv,.txt"></label>
-      <p class="hint">Required columns: Test Case, System, Step No, Action, Target, Input, Expected Result.</p>
+      <label class="file-button">Import Excel workbook or CSV/TSV<input id="fileInput" type="file" accept=".xlsx,.csv,.tsv,.txt"></label>
+      <p class="hint">Structured columns are supported. Word-style sheets with Test, System, Steps, Pass/Fail, and Comments are also mapped automatically.</p>
       <select id="caseSelect" disabled><option>Select a test case</option></select>
     </section>
 
@@ -37,6 +38,7 @@
       <div id="eventList" class="event-list"></div>
     </section>
   </main>
+  <script src="../lib/xlsx.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

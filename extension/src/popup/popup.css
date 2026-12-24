@@ -5,6 +5,7 @@ header { background: #182b49; color: white; padding: 22px 20px 18px; }
 .eyebrow { color: #9bc1ff; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
 h1 { margin: 6px 0 5px; font-size: 24px; } header p { margin: 0; color: #cad8ef; font-size: 12px; line-height: 1.45; }
 main { padding: 14px; display: grid; gap: 12px; }
+.completion-banner { background:#dcfce7; border:1px solid #86efac; color:#166534; border-radius:10px; padding:11px 12px; font-size:12px; font-weight:800; }
 .card { background: #fff; border: 1px solid #dce4ef; border-radius: 12px; padding: 14px; box-shadow: 0 3px 10px #162b490b; }
 .section-heading { display:flex; align-items:center; justify-content:space-between; gap: 8px; margin-bottom: 10px; }
 h2 { margin:0; font-size: 14px; } .section-heading span { font-size: 11px; color: #64748b; }
@@ -16,6 +17,8 @@ select { width:100%; border:1px solid #cbd5e1; padding:9px; background:white; }
 .step-view.empty { color:#64748b; display:grid; place-items:center; }
 .step-label { font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:.08em; } .step-action { font-size:16px; font-weight:700; margin:4px 0 8px; }
 .step-row { margin:5px 0; } .step-row strong { color:#42526d; }
+.step-status { margin-top:10px; padding-top:8px; border-top:1px solid #e2e8f0; color:#b45309; font-size:11px; font-weight:700; }
+.step-status.complete { color:#16805b; }
 .actions { display:flex; gap:8px; margin-top:10px; } button { border:0; padding:9px 12px; cursor:pointer; background:#2f6fed; color:white; font-weight:700; } button:disabled { opacity:.45; cursor:not-allowed; }
 button.secondary { color:#334155; background:#e8eef7; } .monitor-button { width:100%; background:#16805b; } .monitor-button.active { background:#c2410c; }
 .text-button { background:transparent; color:#64748b; padding:8px 0; font-weight:600; } .event-list { max-height:105px; overflow:auto; border-top:1px solid #edf1f6; margin-top:3px; }

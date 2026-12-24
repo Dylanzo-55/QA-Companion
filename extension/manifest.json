@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "QA Companion",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Guide manual web tests from an Excel-compatible plan and record click/input evidence.",
   "permissions": ["storage", "activeTab", "scripting"],
   "host_permissions": ["<all_urls>"],
@@ -14,6 +14,7 @@
     {
       "matches": ["<all_urls>"],
       "js": ["src/content/content.js"],
+      "all_frames": true,
       "run_at": "document_idle"
     }
   ]
